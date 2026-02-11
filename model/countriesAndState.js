@@ -1721,6 +1721,11 @@ const CountriesState = [
         state_code: 'NB',
       },
       {
+        id: 3634,
+        name: 'New Providence',
+        state_code: 'NP',
+      },
+      {
         id: 3616,
         name: 'North Abaco',
         state_code: 'NO',
