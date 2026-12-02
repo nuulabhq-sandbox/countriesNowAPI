@@ -15,7 +15,7 @@ module.exports = (req, res, next) => {
       // Convert the request body to a query string
       const bodyArray = [];
 
-      Object.keys(req.body).forEach((key) => bodyArray.push(`${key}=${req.body[key]}`));
+      Object.keys(req.body).forEach((key) => bodyArray.push(`${encodeURIComponent(key)}=${encodeURIComponent(req.body[key])}`));
 
       const queryString = `?${bodyArray.join('&')}`;
 

@@ -1716,6 +1716,11 @@ const CountriesState = [
         state_code: 'MG',
       },
       {
+        id: 5287,
+        name: "Moore's Island",
+        state_code: 'MI',
+      },
+      {
         id: 3594,
         name: 'Nichollstown and Berry Islands',
         state_code: 'NB',

@@ -20,5 +20,5 @@ module.exports = {
     * 
     * NOT PART OF express-rate-limit.  Sets the Express 'trust proxy' value in app.js:22
     */
-    numberOfProxies: 0
+    numberOfProxies: 1
 }
