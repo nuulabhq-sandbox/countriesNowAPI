@@ -7,14 +7,13 @@ const CountriesAndStates = require('../model/countriesAndState');
 const CountriesStateCity = require('../model/countriesStateCity');
 // const Finder = require('../helpers/finder');
 const Respond = require('../helpers/respond');
-const { getCountriesPopulation, getCitiesPopulation } = require('./dataHub');
 const GithubService = require('./github');
 const {
   latestYear, greaterThan, lessThan, withRange, orderCountryData, orderCityData,
 } = require('../helpers/utils');
 
-const countryPopulation = getCountriesPopulation();
-const citiesPopulation = getCitiesPopulation();
+const countryPopulation = Promise.resolve([]);
+const citiesPopulation = Promise.resolve([]);
 const positions = CountriesAndCodes.map((x) => ({
   name: x.name, iso2: x.iso2, long: x.longitude, lat: x.latitude,
 }));

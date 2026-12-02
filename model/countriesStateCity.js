@@ -53461,6 +53461,12 @@ const data = [
               ]
           },
           {
+              "id": 5287,
+              "name": "Moore's Island",
+              "state_code": "MI",
+              "cities": []
+          },
+          {
               "id": 3594,
               "name": "Nichollstown and Berry Islands",
               "state_code": "NB",
