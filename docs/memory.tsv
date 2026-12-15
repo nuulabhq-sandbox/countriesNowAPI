@@ -1,0 +1,11 @@
+run	pair	node_portal_mib	go_portal_mib	node_all_routes_mib	go_all_routes_mib	portal_lookups	api_cases	expected_differences	unexpected_differences	node_immediate_mib	go_immediate_mib
+preliminary	1	308.8	10.02	322.9	19.29	50	130	3	0	NA	NA
+preliminary	2	300.6	7.828	321.6	18.83	50	130	3	0	NA	NA
+preliminary	3	314.8	7.43	307.1	22.44	50	130	3	0	NA	NA
+preliminary	4	300.4	9.863	322.1	22.59	50	130	3	0	NA	NA
+preliminary	5	303.4	7.422	379.4	19.46	50	130	3	0	NA	NA
+reviewed	1	302.4	8.812	319.4	18.32	50	131	4	0	323.0	49.86
+reviewed	2	308.4	7.734	304.8	22.82	50	131	4	0	324.0	23.1
+reviewed	3	309.9	11.13	319.0	23.45	50	131	4	0	330.4	51.23
+reviewed	4	306.9	8.504	342.2	25.07	50	131	4	0	378.2	49.02
+reviewed	5	371.0	10.61	303.1	23.43	50	131	4	0	406.4	54.76
