@@ -1,70 +1,22 @@
-# Contribution Guideline
+# Contributing
 
-> Here's an easy enough guide to making contributions to the project
+Branch from the current `master` and run `make check` before opening a pull request. The checks run the race detector, vet and formatting checks. Use `make build` for a local binary.
 
-## Setup Locally
+## Updating data
 
-First create a fork of the project from the original `https://github.com/MartinsOnuoha/countriesNowAPI.git`
+The JSON files in `data/` are embedded in the executable. Rebuild after editing them. They preserve the order and spelling of the original v0.1 datasets. They have different coverage, and ISO codes can have aliases.
 
-### Clone the fork
+- `countries.json` supplies capitals, currencies, Unicode flags and the base list for `/info`.
+- `flags.json` supplies flag images and the portal's ISO list.
+- `codes.json` supplies dial codes, positions and random countries.
+- `states.json` supplies the state dropdown and the state field in `/info`. Only `/info` includes state IDs.
+- `cities.json` supplies the base city list and `/info?returns=cities`.
+- `state-cities.json` supplies state-specific cities. Country searches combine both city sources in order and remove duplicates. The legacy Turkey lookup by name uses only the base list.
 
-```sh
-git clone https://github.com/YourName/countriesNowAPI.git
-```
+When adding a state, check both state files. Keep city names in their original order, including accents. The server reads the city datasets on first use and decodes the selected country's city lists as needed.
 
-### Change directory
+## Updating routes
 
-```sh
-cd countriesNowAPI
-```
+Register routes with the Laravel Go router, keep the v0.1 envelope and update `public/openapi.json`. Include tests for successful, missing and unknown inputs. For a POST, check the redirect query as well as the final response. Exercise both JSON and URL-encoded form bodies.
 
-### Install packages
-
-```sh
-npm i
-```
-
-### Start Project
-
-```sh
-npm start
-```
-
-### Run test
-
-```sh
-npm run integration:test
-```
-
-now visit the site on port 3000 (default) or whatever port was set as the `PORT` environment variable
-
-## Making Changes
-
-> - Create a new branch for each change prefixing branch name with the type of change
-> - e.g feat/get-houses, chore/update-readme
-
-## Adding New Endpoints
-
-> - Add new endpoints in the `./routes/countries.js` file
-> - The `./controllers` folder holds the `countryController.js` file where each endpoint method lives
-> - Create a method for every new endpoint within this file
-> - Add a test suite for each endpoint within the `./test/`
-> - Update the openApi Documentation in `./swagger` to reflect the new endpoints
-
-## Commit Messages
-
-> - Currently the project uses [commitizen](https://github.com/commitizen/cz-cli) style for making Commits.
-> - Since you already ran the `npm i` command, you should have everything setup to use commitizen.
-> - Once you're ready to make that awesome change, do:
->
-> ```sh
-> git add .
-> ```
->
-> Then run the commitizen npm script with:
->
-> ```sh
-> npm run make:commit
-> ```
->
-> - You can now make a push to your branch
+For compatibility testing, build the base and candidate revisions as separate local Docker images. Compare status codes, decoded JSON and redirect destinations with the same inputs. Check the shape of the random response. Measure both containers with `docker stats --no-stream` after identical requests and idle periods.

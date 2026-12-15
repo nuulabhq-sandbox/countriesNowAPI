@@ -1,4 +1,7 @@
-node_modules
-.git
-.env
-.nyc_output
+*
+!go.mod
+!go.sum
+!*.go
+!data/
+!public/
+**/.DS_Store

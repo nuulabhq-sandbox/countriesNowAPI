@@ -1,0 +1,1250 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "CountriesNow API",
+    "version": "0.1.0",
+    "description": "Country, state and city lookups. POST requests redirect to GET queries. Population records are unavailable in this deployment.",
+    "contact": {
+      "name": "Martins Victor Onuoha",
+      "email": "martinsvictor.nd@gmail.com",
+      "url": "https://github.com/MartinsOnuoha"
+    },
+    "license": {
+      "name": "MIT License",
+      "url": "https://github.com/MartinsOnuoha/countriesAndCitiesAPI/blob/master/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "/api/v0.1/countries"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Cities"
+        ],
+        "description": "Get all countries and their cities",
+        "responses": {
+          "200": {
+            "description": "countries and cities retrieved"
+          }
+        }
+      }
+    },
+    "/cities": {
+      "post": {
+        "tags": [
+          "Cities"
+        ],
+        "description": "Get cities of a specified country",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /cities/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/codes": {
+      "get": {
+        "tags": [
+          "Codes"
+        ],
+        "description": "Get cities and dial codes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Cities and dial codes retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Codes"
+        ],
+        "description": "Get a single country and its dial code",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /codes/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/iso": {
+      "get": {
+        "tags": [
+          "Codes"
+        ],
+        "description": "get all countries with their ISO2&3 Codes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "countries and ISO codes retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Codes"
+        ],
+        "description": "Get a single country and its ISO code",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /iso/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/info": {
+      "get": {
+        "tags": [
+          "Filter"
+        ],
+        "description": "Get only specified countries information",
+        "parameters": [
+          {
+            "name": "returns",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/returns"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "countries details: 'currency,flag,unicodeFlag,iso2' have been retrieved"
+          }
+        }
+      }
+    },
+    "/capital": {
+      "get": {
+        "tags": [
+          "Capital"
+        ],
+        "description": "Get all countries and their capital",
+        "responses": {
+          "200": {
+            "description": "countries and capitals retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Capital"
+        ],
+        "description": "Get a specific country and its capital",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /capital/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/currency": {
+      "get": {
+        "tags": [
+          "Currencies"
+        ],
+        "description": "Get countries and their currencies",
+        "responses": {
+          "200": {
+            "description": "countries and currencies retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Currencies"
+        ],
+        "description": "Get a single country and its currency",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /currency/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/flag/images": {
+      "get": {
+        "tags": [
+          "Flag"
+        ],
+        "description": "get all countries with their flag images url",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "flags images retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Flag"
+        ],
+        "description": "Get single country with flag image",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /flag/images/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/flag/unicode": {
+      "get": {
+        "tags": [
+          "Flag"
+        ],
+        "description": "get all countries with their flag in unicode format",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "countries and unicode flags retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Flag"
+        ],
+        "description": "get a single country with its flag in unicode format",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /flag/unicode/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/positions": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "description": "get all countries with their longitude and latitude",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "countries and positions retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Location"
+        ],
+        "description": "Get single country and its positions",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /positions/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/positions/range": {
+      "post": {
+        "tags": [
+          "Location"
+        ],
+        "description": "Get countries by position range",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/positionRange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /positions/range/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/population": {
+      "get": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Get all countries and respective population",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "countries and population retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Get single country and population data",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /population/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/population/cities": {
+      "get": {
+        "tags": [
+          "Population"
+        ],
+        "description": "get all countries with their longitude and latitude",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "countries and positions retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Get a single city and its population data",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cityPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /population/cities/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/population/filter": {
+      "post": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Filter countries population data",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPopulationFilterPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /population/filter/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/population/cities/filter": {
+      "post": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Filter cities and population data",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cityPopulationFilterPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /population/cities/filter/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/states": {
+      "get": {
+        "tags": [
+          "States"
+        ],
+        "description": "get all countries with their states",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "countries and states retrieved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "States"
+        ],
+        "description": "Get a single country and its states",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /states/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/state/cities": {
+      "post": {
+        "tags": [
+          "Cities"
+        ],
+        "description": "Get all cities in a state",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/countryStatePayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "301": {
+            "description": "Redirect to /state/cities/q with encoded query parameters"
+          }
+        }
+      }
+    },
+    "/random": {
+      "get": {
+        "tags": [
+          "Random"
+        ],
+        "description": "Get one random country and its dial code, country code, latitude and longitude",
+        "responses": {
+          "200": {
+            "description": "retrieved random country"
+          }
+        }
+      }
+    },
+    "/cities/q": {
+      "get": {
+        "tags": [
+          "Cities"
+        ],
+        "description": "Get cities of a specified country",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "cities in Nigeria retrieved"
+          }
+        }
+      }
+    },
+    "/codes/q": {
+      "get": {
+        "tags": [
+          "Codes"
+        ],
+        "description": "Get a single country and its dial code",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "nigeria dail code retrieved"
+          },
+          "400": {
+            "description": "missing param (country)"
+          },
+          "404": {
+            "description": "country not found"
+          }
+        }
+      }
+    },
+    "/iso/q": {
+      "get": {
+        "tags": [
+          "Codes"
+        ],
+        "description": "Get a single country and its ISO code",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "country's ISO code retrieved"
+          },
+          "400": {
+            "description": "missing param (country)"
+          },
+          "404": {
+            "description": "country not found"
+          }
+        }
+      }
+    },
+    "/capital/q": {
+      "get": {
+        "tags": [
+          "Capital"
+        ],
+        "description": "Get a specific country and its capital",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "country and capitals retrieved"
+          }
+        }
+      }
+    },
+    "/currency/q": {
+      "get": {
+        "tags": [
+          "Currencies"
+        ],
+        "description": "Get a single country and its currency",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "country and currency retrieved"
+          },
+          "400": {
+            "description": "missing param (country)"
+          },
+          "404": {
+            "description": "country not found"
+          }
+        }
+      }
+    },
+    "/flag/images/q": {
+      "get": {
+        "tags": [
+          "Flag"
+        ],
+        "description": "Get single country with flag image",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "country and flag retrieved"
+          }
+        }
+      }
+    },
+    "/flag/unicode/q": {
+      "get": {
+        "tags": [
+          "Flag"
+        ],
+        "description": "get a single country with its flag in unicode format",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "countries and unicode flags retrieved"
+          }
+        }
+      }
+    },
+    "/positions/q": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "description": "Get single country and its positions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "country position retrieved"
+          }
+        }
+      }
+    },
+    "/positions/range/q": {
+      "get": {
+        "tags": [
+          "Location"
+        ],
+        "description": "Get countries by position range",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string",
+              "description": "the position type to get (long or lat)",
+              "example": "long"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min",
+            "schema": {
+              "type": "number",
+              "description": "the minimum range value",
+              "example": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "max",
+            "schema": {
+              "type": "number",
+              "description": "the maximum range value",
+              "example": 400
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "countries between long of (1 and 40)"
+          }
+        }
+      }
+    },
+    "/population/q": {
+      "get": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Get single country and population data",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso3",
+            "schema": {
+              "type": "string",
+              "example": "USA"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "single country and population data retrieved"
+          }
+        }
+      }
+    },
+    "/population/cities/q": {
+      "get": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Get a single city and its population data",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "city",
+            "schema": {
+              "$ref": "#/components/schemas/cityName"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "single city and its population data retrieved"
+          }
+        }
+      }
+    },
+    "/population/filter/q": {
+      "get": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Filter countries population data",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "year",
+            "schema": {
+              "$ref": "#/components/schemas/year"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "$ref": "#/components/schemas/limit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lt",
+            "schema": {
+              "$ref": "#/components/schemas/lt"
+            }
+          },
+          {
+            "in": "query",
+            "name": "gt",
+            "schema": {
+              "$ref": "#/components/schemas/gt"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orderBy",
+            "schema": {
+              "$ref": "#/components/schemas/orderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "$ref": "#/components/schemas/order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "filtered result"
+          }
+        }
+      }
+    },
+    "/population/cities/filter/q": {
+      "get": {
+        "tags": [
+          "Population"
+        ],
+        "description": "Filter cities and population data",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "$ref": "#/components/schemas/limit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orderBy",
+            "schema": {
+              "$ref": "#/components/schemas/orderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "$ref": "#/components/schemas/order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "filtered result"
+          }
+        }
+      }
+    },
+    "/states/q": {
+      "get": {
+        "tags": [
+          "States"
+        ],
+        "description": "Get a single country and its states",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iso2",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "states in {country} retrieved"
+          }
+        }
+      }
+    },
+    "/state/cities/q": {
+      "get": {
+        "tags": [
+          "Cities"
+        ],
+        "description": "Get all cities in a state",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "$ref": "#/components/schemas/countryName"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "$ref": "#/components/schemas/stateName"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "cities in state {state} of country {country} retrieved"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "lt": {
+        "type": "number",
+        "description": "less than (population limit)",
+        "example": 651348588
+      },
+      "gt": {
+        "type": "number",
+        "description": "greater than (population limit)",
+        "example": 6513485
+      },
+      "limit": {
+        "type": "number",
+        "description": "number of data to fetch at a time",
+        "example": 10
+      },
+      "year": {
+        "type": "number",
+        "description": "year value",
+        "example": 2000
+      },
+      "cityName": {
+        "type": "string",
+        "description": "name of a city",
+        "example": "Lagos"
+      },
+      "orderBy": {
+        "type": "string",
+        "description": "property to order data by (name)",
+        "example": "name"
+      },
+      "order": {
+        "type": "string",
+        "description": "order in which to display data (asc, dsc)",
+        "example": "dsc"
+      },
+      "countryName": {
+        "type": "string",
+        "description": "name of a country",
+        "example": "Nigeria"
+      },
+      "countryCities": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "$ref": "#/components/schemas/countryName"
+          },
+          "cities": {
+            "type": "array",
+            "description": "array of cities",
+            "items": {
+              "$ref": "#/components/schemas/cityName"
+            },
+            "example": [
+              "Aba",
+              "Abakaliki",
+              "Abeokuta"
+            ]
+          }
+        }
+      },
+      "countryPayload": {
+        "type": "object",
+        "description": "payload for single country",
+        "properties": {
+          "country": {
+            "$ref": "#/components/schemas/countryName"
+          }
+        },
+        "example": {
+          "country": "Nigeria"
+        }
+      },
+      "returns": {
+        "type": "string",
+        "description": "a list of properties to return from the country's info",
+        "example": "currency,flag,unicodeFlag,iso2"
+      },
+      "positionRange": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "the position type to get (long or lat)",
+            "example": "long"
+          },
+          "min": {
+            "type": "number",
+            "description": "the minimum range value",
+            "example": 1
+          },
+          "max": {
+            "type": "number",
+            "description": "the maximum range value",
+            "example": 400
+          }
+        },
+        "example": {
+          "type": "long",
+          "min": 1,
+          "max": 40
+        }
+      },
+      "cityPayload": {
+        "type": "object",
+        "description": "payload for single city",
+        "properties": {
+          "city": {
+            "$ref": "#/components/schemas/cityName"
+          }
+        },
+        "example": {
+          "city": "lagos"
+        }
+      },
+      "countryPopulationFilterPayload": {
+        "type": "object",
+        "description": "payload for single country",
+        "properties": {
+          "year": {
+            "$ref": "#/components/schemas/year"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/limit"
+          },
+          "lt": {
+            "$ref": "#/components/schemas/lt"
+          },
+          "gt": {
+            "$ref": "#/components/schemas/gt"
+          },
+          "orderBy": {
+            "$ref": "#/components/schemas/orderBy"
+          },
+          "order": {
+            "$ref": "#/components/schemas/order"
+          }
+        },
+        "example": {
+          "year": 2000,
+          "limit": 10,
+          "lt": 651348588,
+          "gt": 6513485,
+          "orderBy": "name",
+          "order": "dsc"
+        }
+      },
+      "cityPopulationFilterPayload": {
+        "type": "object",
+        "description": "payload for single country",
+        "properties": {
+          "country": {
+            "$ref": "#/components/schemas/countryName"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/limit"
+          },
+          "orderBy": {
+            "$ref": "#/components/schemas/orderBy"
+          },
+          "order": {
+            "$ref": "#/components/schemas/order"
+          }
+        },
+        "example": {
+          "country": "nigeria",
+          "limit": 10,
+          "orderBy": "name",
+          "order": "asc"
+        }
+      },
+      "countryStatePayload": {
+        "type": "object",
+        "description": "payload for country and state",
+        "properties": {
+          "country": {
+            "$ref": "#/components/schemas/countryName"
+          },
+          "state": {
+            "$ref": "#/components/schemas/stateName"
+          }
+        },
+        "example": {
+          "country": "Afghanistan",
+          "state": "Badakhshan"
+        }
+      },
+      "stateName": {
+        "type": "string",
+        "description": "name of a state",
+        "example": "Badakhshan"
+      }
+    }
+  }
+}

@@ -1,9 +1,15 @@
-FROM node:22.23.4-bookworm-slim
-WORKDIR /app
-ENV NODE_ENV=production PORT=3000
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev --ignore-scripts
-COPY . .
-USER node
+FROM golang:1.27.5-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY *.go ./
+COPY data/ data/
+COPY public/ public/
+RUN CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /countries .
+
+FROM scratch
+COPY --from=build /countries /countries
+USER 65532:65532
+ENV PORT=3000
 EXPOSE 3000
-CMD ["node", "./bin/www"]
+ENTRYPOINT ["/countries"]
