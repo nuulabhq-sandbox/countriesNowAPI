@@ -2,8 +2,11 @@ package main
 
 import (
 	"crypto/sha256"
+	"encoding/json"
 	"fmt"
+	"io"
 	"math"
+	"mime"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -30,20 +33,23 @@ func failure(status int, message string) *web.Response {
 
 func redirectQuery(r *web.Request) *web.Response {
 	params := url.Values{}
+	media, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	switch {
-	case strings.HasPrefix(r.Header.Get("Content-Type"), "application/x-www-form-urlencoded"):
+	case media == "application/x-www-form-urlencoded":
 		if err := r.ParseForm(); err != nil {
 			return failure(400, "invalid payload format")
 		}
 		params = r.PostForm
-	case r.ContentLength != 0 && strings.Contains(r.Header.Get("Content-Type"), "json"):
-		body, err := r.JSON[map[string]any]()
-		if err != nil {
-			return web.Fail(err)
+	case media == "application/json" || strings.HasSuffix(media, "+json"):
+		var body map[string]any
+		decoder := json.NewDecoder(r.Body)
+		decoder.UseNumber()
+		if err := decoder.Decode(&body); err != nil && err != io.EOF {
+			return failure(400, "invalid payload format")
 		}
 		for key, value := range body {
 			switch value.(type) {
-			case string, float64, bool:
+			case string, json.Number, bool:
 				params.Set(key, fmt.Sprint(value))
 			case nil:
 				params.Set(key, "null")

@@ -72,6 +72,7 @@ func TestDetails(t *testing.T) {
 		{"/state/cities/q?country=Afghanistan&state=Badakhshan", `["Ashkāsham","Fayzabad","Jurm","Khandūd","Rāghistān","Wākhān"]`},
 		{"/state/cities/q?country=Bahamas&state=Moore%27s%20Island", `[]`},
 		{"/cities/q?country=Antarctica", `[]`},
+		{"/cities/q?country=South%20Sudan", `["Yirol"]`},
 	} {
 		t.Run(tc.path, func(t *testing.T) {
 			result := decode[response](t, get(t, h, base+tc.path, 200))

@@ -98,3 +98,32 @@ func TestRootAndDocs(t *testing.T) {
 		}
 	}
 }
+
+func TestPostCompatibility(t *testing.T) {
+	h := testAPI(t)
+	for _, tc := range []struct {
+		name, content, body string
+		status              int
+		query               string
+	}{
+		{"mixed case JSON", "Application/JSON; charset=UTF-8", `{"country":"Bahamas"}`, 301, "country=Bahamas"},
+		{"mixed case form", "Application/X-Www-Form-Urlencoded", "country=Bahamas", 301, "country=Bahamas"},
+		{"oversized form", "application/x-www-form-urlencoded", "country=" + strings.Repeat("x", 101<<10), 413, ""},
+		{"large number", "application/json", `{"gt":1000000}`, 301, "gt=1000000"},
+		{"empty chunked body", "application/json", "", 301, ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r := httptest.NewRequest("POST", base+"/states", strings.NewReader(tc.body))
+			r.Header.Set("Content-Type", tc.content)
+			if tc.body == "" {
+				r.ContentLength = -1
+				r.TransferEncoding = []string{"chunked"}
+			}
+			w := httptest.NewRecorder()
+			h.ServeHTTP(w, r)
+			if w.Code != tc.status || (tc.status == 301 && w.Header().Get("Location") != base+"/states/q?"+tc.query) {
+				t.Errorf("got %d, location %.100s", w.Code, w.Header().Get("Location"))
+			}
+		})
+	}
+}
